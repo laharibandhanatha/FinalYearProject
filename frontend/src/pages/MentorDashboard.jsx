@@ -8,6 +8,7 @@ import {
   Plus, Briefcase, Users, Sparkles, Settings, 
   CheckCircle, XCircle, Play, Eye, UsersRound 
 } from 'lucide-react'
+import Leaderboard from '../components/Leaderboard'
 
 const MentorDashboard = () => {
   const queryClient = useQueryClient()
@@ -198,8 +199,11 @@ const MentorDashboard = () => {
                       onChange={(e) => setProjectData({...projectData, preferred_team_size: parseInt(e.target.value)})}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
                     />
-                  </div>
-                </div>
+          </div>
+        </div>
+
+        {/* Leaderboard */}
+        <Leaderboard userRole="mentor" />
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-1">Deadline</label>
                   <input

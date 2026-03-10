@@ -12,7 +12,8 @@ body {
   font-family: 'Inter', 'Poppins', 'Roboto', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f9fafb;
+  background-color: #f5f0eb;
+  color: #4d3a27;
 }
 
 #root {
@@ -26,14 +27,138 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #e8ddd3;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #bba380;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #9e7d51;
+}
+
+/* Override all white/gray backgrounds to brown */
+.bg-white, .bg-gray-50, .bg-gray-100 {
+  background-color: #f5f0eb !important;
+}
+
+.bg-gray-200 {
+  background-color: #e8ddd3 !important;
+}
+
+.bg-gray-300 {
+  background-color: #d4c4b0 !important;
+}
+
+.bg-gray-400 {
+  background-color: #bba380 !important;
+}
+
+.bg-gray-500 {
+  background-color: #9e7d51 !important;
+}
+
+.bg-gray-600, .bg-gray-700, .bg-gray-800, .bg-gray-900, .bg-gray-950 {
+  background-color: #4d3a27 !important;
+}
+
+/* Override all white/gray borders to brown */
+.border-white, .border-gray-50, .border-gray-100, .border-gray-200, .border-gray-300 {
+  border-color: #bba380 !important;
+}
+
+.border-gray-400, .border-gray-500, .border-gray-600, .border-gray-700, .border-gray-800 {
+  border-color: #705636 !important;
+}
+
+/* Override all text colors to cream/brown */
+.text-white, .text-gray-50, .text-gray-100, .text-gray-200 {
+  color: #fdfbf7 !important;
+}
+
+.text-gray-300 {
+  color: #e8ddd3 !important;
+}
+
+.text-gray-400 {
+  color: #d4c4b0 !important;
+}
+
+.text-gray-500 {
+  color: #bba380 !important;
+}
+
+.text-gray-600 {
+  color: #9e7d51 !important;
+}
+
+.text-gray-700 {
+  color: #705636 !important;
+}
+
+.text-gray-800 {
+  color: #5c452e !important;
+}
+
+.text-gray-900 {
+  color: #4d3a27 !important;
+}
+
+/* Override input backgrounds */
+input, textarea, select {
+  background-color: #5c452e !important;
+  color: #fdfbf7 !important;
+  border-color: #705636 !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #bba380 !important;
+}
+
+/* Override button backgrounds */
+button {
+  color: #fdfbf7;
+}
+
+/* Override card/container backgrounds */
+.card, .container, .box {
+  background-color: #4d3a27 !important;
+}
+
+/* Override hover states */
+.hover\:bg-gray-700:hover, .hover\:bg-gray-800:hover, .hover\:bg-gray-900:hover {
+  background-color: #5c452e !important;
+}
+
+/* Override focus states */
+.focus\:ring-gray-500:focus, .focus\:border-gray-500:focus {
+  --tw-ring-color: #9e7d51 !important;
+  border-color: #9e7d51 !important;
+}
+
+/* Override from gradient backgrounds */
+.from-gray-950, .from-gray-900, .from-gray-800 {
+  --tw-gradient-from: #4d3a27 !important;
+}
+
+.to-purple-950, .to-gray-950, .to-gray-900 {
+  --tw-gradient-to: #5c452e !important;
+}
+
+/* Override modal/overlay backgrounds */
+.modal, .overlay, .backdrop {
+  background-color: rgba(77, 58, 39, 0.8) !important;
+}
+
+/* Override table styles */
+table, th, td {
+  background-color: #4d3a27 !important;
+  color: #fdfbf7 !important;
+  border-color: #705636 !important;
+}
+
+thead {
+  background-color: #5c452e !important;
 }

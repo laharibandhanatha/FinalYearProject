@@ -35,6 +35,9 @@ class User(db.Model):
     last_name = db.Column(db.String(100), nullable=False)
     role_id = db.Column(db.Integer, db.ForeignKey('roles.id'), nullable=False)
     is_active = db.Column(db.Boolean, default=True)
+    is_blocked = db.Column(db.Boolean, default=False)
+    blocked_reason = db.Column(db.String(255))
+    blocked_at = db.Column(db.DateTime)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
@@ -68,6 +71,9 @@ class User(db.Model):
             'role': self.role.name if self.role else None,
             'role_id': self.role_id,
             'is_active': self.is_active,
+            'is_blocked': self.is_blocked,
+            'blocked_reason': self.blocked_reason,
+            'blocked_at': self.blocked_at.isoformat() if self.blocked_at else None,
             'created_at': self.created_at.isoformat() if self.created_at else None
         }
         if include_profile and self.profile:

@@ -1,5 +1,5 @@
 """
-Database models for SynapseLink
+Database models for SKILLCREW
 """
 
 from .user import User, Role

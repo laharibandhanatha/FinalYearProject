@@ -1,10 +1,12 @@
 {
-  "name": "synapselink-frontend",
+  "name": "skillcrew-frontend",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "dependencies": {
     "@tanstack/react-query": "^5.12.2",
+    "@tensorflow/tfjs": "^4.17.0",
+    "@tensorflow-models/coco-ssd": "^2.2.3",
     "axios": "^1.6.2",
     "date-fns": "^2.30.0",
     "lucide-react": "^0.294.0",

@@ -62,7 +62,6 @@ const Messages = () => {
 
   useEffect(() => {
     if (groupChatData && selectedGroupChatId) {
-      // Opening a group chat marks it read on the backend, so refresh counts
       queryClient.invalidateQueries(['messages-unread'])
       queryClient.invalidateQueries(['messages-conversations'])
     }
@@ -187,15 +186,15 @@ const Messages = () => {
 
   return (
     <Layout>
-      <div className="bg-gray-900 rounded-lg shadow-sm overflow-hidden" style={{ height: 'calc(100vh - 12rem)', minHeight: 400 }}>
+      <div className="bg-brown-800 rounded-lg shadow-sm overflow-hidden" style={{ height: 'calc(100vh - 12rem)', minHeight: 400 }}>
         <div className="flex h-full">
           {/* Left: Conversations */}
-          <div className="w-80 border-r border-gray-200 flex flex-col shrink-0">
-            <div className="p-4 border-b border-gray-200 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-white">Messages</h2>
+          <div className="w-80 border-r border-brown-600 flex flex-col shrink-0 bg-brown-800">
+            <div className="p-4 border-b border-brown-600 flex items-center justify-between">
+              <h2 className="text-lg font-bold text-cream-100">Messages</h2>
               <button
                 onClick={handleNewMessage}
-                className="p-2 text-primary-600 hover:bg-primary-50 rounded-lg"
+                className="p-2 text-primary-400 hover:bg-brown-700 rounded-lg"
                 title="New message"
               >
                 <UserPlus className="w-5 h-5" />
@@ -203,13 +202,13 @@ const Messages = () => {
             </div>
             <div className="flex-1 overflow-y-auto">
               {convLoading ? (
-                <div className="p-4 text-center text-gray-400 text-sm">Loading...</div>
+                <div className="p-4 text-center text-cream-300 text-sm">Loading...</div>
               ) : conversations.length === 0 && !showNewChat ? (
-                <div className="p-4 text-center text-gray-400 text-sm">
+                <div className="p-4 text-center text-cream-300 text-sm">
                   No conversations yet.
                   <button
                     onClick={handleNewMessage}
-                    className="block mt-2 text-primary-600 hover:text-primary-300 font-medium"
+                    className="block mt-2 text-primary-400 hover:text-primary-300 font-medium"
                   >
                     Start a chat
                   </button>
@@ -217,34 +216,34 @@ const Messages = () => {
               ) : showNewChat ? (
                 <div className="p-4">
                   <div className="mb-3">
-                    <label className="block text-xs font-medium text-gray-400 mb-1">Search by email</label>
+                    <label className="block text-xs font-medium text-cream-300 mb-1">Search by email</label>
                     <div className="relative">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cream-400" />
                       <input
                         type="text"
                         value={emailSearch}
                         onChange={(e) => setEmailSearch(e.target.value)}
                         placeholder="Type email to search..."
-                        className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-primary-500 focus:border-primary-500"
+                        className="w-full pl-9 pr-3 py-2 border border-brown-600 bg-brown-700 text-cream-100 placeholder-cream-400/40 rounded-lg text-sm focus:ring-primary-500 focus:border-primary-500"
                         autoFocus
                       />
                     </div>
                   </div>
                   {emailSearch.length < 2 ? (
-                    <p className="text-xs text-gray-400">Type at least 2 characters</p>
+                    <p className="text-xs text-cream-300">Type at least 2 characters</p>
                   ) : (
                     <div className="space-y-1">
                       {filteredRecipients.length === 0 ? (
-                        <p className="text-sm text-gray-400">No users found</p>
+                        <p className="text-sm text-cream-300">No users found</p>
                       ) : (
                         filteredRecipients.map((u) => (
                           <button
                             key={u.id}
                             onClick={() => handleStartNewChat(u)}
-                            className="w-full text-left p-3 rounded-lg hover:bg-gray-950 border border-transparent hover:border-gray-100"
+                            className="w-full text-left p-3 rounded-lg hover:bg-brown-700 border border-transparent hover:border-brown-500"
                           >
-                            <p className="font-medium text-white text-sm">{u.full_name}</p>
-                            <p className="text-xs text-gray-400">{u.email}</p>
+                            <p className="font-medium text-cream-100 text-sm">{u.full_name}</p>
+                            <p className="text-xs text-cream-400">{u.email}</p>
                           </button>
                         ))
                       )}
@@ -252,7 +251,7 @@ const Messages = () => {
                   )}
                   <button
                     onClick={() => { setShowNewChat(false); setEmailSearch('') }}
-                    className="mt-3 text-sm text-gray-400 hover:text-gray-300"
+                    className="mt-3 text-sm text-cream-300 hover:text-cream-200"
                   >
                     ← Back to conversations
                   </button>
@@ -271,20 +270,20 @@ const Messages = () => {
                     <button
                       key={key}
                       onClick={() => handleSelectConversation(conv)}
-                      className={`w-full text-left p-4 border-b border-gray-100 hover:bg-gray-950 ${
-                        isSelected ? 'bg-primary-50 border-l-4 border-l-primary-600' : ''
+                      className={`w-full text-left p-4 border-b border-brown-600/50 hover:bg-brown-700 ${
+                        isSelected ? 'bg-brown-700 border-l-4 border-l-primary-500' : ''
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        {isGroup && <Users className="w-4 h-4 shrink-0 text-primary-600" />}
-                        <span className="font-medium text-white truncate">{displayName}</span>
+                        {isGroup && <Users className="w-4 h-4 shrink-0 text-cream-400" />}
+                        <span className="font-medium text-cream-100 truncate">{displayName}</span>
                         {conv.unread_count > 0 && (
-                          <span className="flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white">
+                          <span className="flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-primary-500 px-1.5 text-xs font-bold text-white">
                             {conv.unread_count}
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-gray-400 truncate mt-0.5">
+                      <p className="text-sm text-cream-400 truncate mt-0.5">
                         {isGroup && preview ? `${last?.sender_name || 'Someone'}: ` : ''}{preview}
                       </p>
                     </button>
@@ -295,28 +294,28 @@ const Messages = () => {
           </div>
 
           {/* Right: Chat thread */}
-          <div className="flex-1 flex flex-col min-w-0">
+          <div className="flex-1 flex flex-col min-w-0 bg-brown-800">
             {!hasSelection ? (
-              <div className="flex-1 flex items-center justify-center text-gray-400">
+              <div className="flex-1 flex items-center justify-center text-cream-400">
                 <div className="text-center">
-                  <Mail className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-                  <p className="font-medium">Select a conversation</p>
-                  <p className="text-sm mt-1">or start a new chat</p>
+                  <Mail className="w-16 h-16 mx-auto text-brown-500 mb-4" />
+                  <p className="font-medium text-cream-200">Select a conversation</p>
+                  <p className="text-sm mt-1 text-cream-400">or start a new chat</p>
                 </div>
               </div>
             ) : selectedGroupChatId ? (
               /* Group chat */
               <>
-                <div className="p-4 border-b border-gray-200 flex items-center gap-2">
-                  <Users className="w-5 h-5 text-primary-600" />
+                <div className="p-4 border-b border-brown-600 flex items-center gap-2">
+                  <Users className="w-5 h-5 text-cream-400" />
                   <div>
-                    <h3 className="font-semibold text-white">{groupChat?.project_title || groupChat?.name}</h3>
-                    <p className="text-xs text-gray-400">Team group chat • {groupChat?.members?.length || 0} members</p>
+                    <h3 className="font-semibold text-cream-100">{groupChat?.project_title || groupChat?.name}</h3>
+                    <p className="text-xs text-cream-400">Team group chat • {groupChat?.members?.length || 0} members</p>
                   </div>
                 </div>
                 <div className="flex-1 overflow-y-auto p-4 space-y-3">
                   {groupChatLoading ? (
-                    <div className="text-center py-8 text-gray-400">Loading...</div>
+                    <div className="text-center py-8 text-cream-400">Loading...</div>
                   ) : (
                     groupMessages.map((msg) => {
                       const isMine = msg.sender_id === user?.id
@@ -328,15 +327,15 @@ const Messages = () => {
                           <div
                             className={`max-w-[75%] rounded-2xl px-4 py-2 ${
                               isMine
-                                ? 'bg-primary-600 text-white rounded-br-md'
-                                : 'bg-gray-200 text-white rounded-bl-md'
+                                ? 'bg-primary-500 text-white rounded-br-md'
+                                : 'bg-brown-700 text-cream-100 rounded-bl-md'
                             }`}
                           >
                             {!isMine && (
-                              <p className="text-xs font-medium text-gray-400 mb-0.5">{msg.sender_name}</p>
+                              <p className="text-xs font-medium text-cream-400 mb-0.5">{msg.sender_name}</p>
                             )}
                             <p className="text-sm whitespace-pre-wrap break-words">{msg.content}</p>
-                            <p className={`text-xs mt-1 ${isMine ? 'text-primary-100' : 'text-gray-400'}`}>
+                            <p className={`text-xs mt-1 ${isMine ? 'text-cream-200' : 'text-cream-400'}`}>
                               {formatTimestamp(msg.created_at)}
                             </p>
                           </div>
@@ -346,19 +345,19 @@ const Messages = () => {
                   )}
                   <div ref={messagesEndRef} />
                 </div>
-                <form onSubmit={handleSendReply} className="p-4 border-t border-gray-200">
+                <form onSubmit={handleSendReply} className="p-4 border-t border-brown-600">
                   <div className="flex gap-2">
                     <input
                       type="text"
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       placeholder="Type a message..."
-                      className="flex-1 px-4 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                      className="flex-1 px-4 py-3 border border-brown-600 bg-brown-700 text-cream-100 placeholder-cream-400/40 rounded-full focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
                     />
                     <button
                       type="submit"
                       disabled={!replyText.trim() || sendGroupMutation.isLoading}
-                      className="p-3 bg-primary-600 text-white rounded-full hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="p-3 bg-primary-500 text-white rounded-full hover:bg-primary-400 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Send className="w-5 h-5" />
                     </button>
@@ -368,15 +367,15 @@ const Messages = () => {
             ) : (
               /* Direct (1-to-1) chat */
               <>
-                <div className="p-4 border-b border-gray-200 flex items-center">
+                <div className="p-4 border-b border-brown-600 flex items-center">
                   <div>
-                    <h3 className="font-semibold text-white">{otherUser?.full_name}</h3>
-                    <p className="text-xs text-gray-400 capitalize">{otherUser?.role}</p>
+                    <h3 className="font-semibold text-cream-100">{otherUser?.full_name}</h3>
+                    <p className="text-xs text-cream-400 capitalize">{otherUser?.role}</p>
                   </div>
                 </div>
                 <div className="flex-1 overflow-y-auto p-4 space-y-3">
                   {threadLoading ? (
-                    <div className="text-center py-8 text-gray-400">Loading...</div>
+                    <div className="text-center py-8 text-cream-400">Loading...</div>
                   ) : (
                     messages.map((msg) => (
                       <div
@@ -386,12 +385,12 @@ const Messages = () => {
                         <div
                           className={`max-w-[75%] rounded-2xl px-4 py-2 ${
                             msg.is_mine
-                              ? 'bg-primary-600 text-white rounded-br-md'
-                              : 'bg-gray-200 text-white rounded-bl-md'
+                                ? 'bg-primary-500 text-white rounded-br-md'
+                                : 'bg-brown-700 text-cream-100 rounded-bl-md'
                           }`}
                         >
                           <p className="text-sm whitespace-pre-wrap break-words">{msg.content}</p>
-                          <p className={`text-xs mt-1 ${msg.is_mine ? 'text-primary-100' : 'text-gray-400'}`}>
+                          <p className={`text-xs mt-1 ${msg.is_mine ? 'text-cream-200' : 'text-cream-400'}`}>
                             {formatTimestamp(msg.created_at)}
                           </p>
                         </div>
@@ -400,19 +399,19 @@ const Messages = () => {
                   )}
                   <div ref={messagesEndRef} />
                 </div>
-                <form onSubmit={handleSendReply} className="p-4 border-t border-gray-200">
+                <form onSubmit={handleSendReply} className="p-4 border-t border-brown-600">
                   <div className="flex gap-2">
                     <input
                       type="text"
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       placeholder="Type a message..."
-                      className="flex-1 px-4 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                      className="flex-1 px-4 py-3 border border-brown-600 bg-brown-700 text-cream-100 placeholder-cream-400/40 rounded-full focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
                     />
                     <button
                       type="submit"
                       disabled={!replyText.trim() || sendMutation.isLoading}
-                      className="p-3 bg-primary-600 text-white rounded-full hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="p-3 bg-primary-500 text-white rounded-full hover:bg-primary-400 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Send className="w-5 h-5" />
                     </button>

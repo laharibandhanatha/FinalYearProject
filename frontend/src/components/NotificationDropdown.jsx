@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Mail, MessageSquare, CheckSquare, FolderKanban } from 'lucide-react'
 import { api } from '../services/api'
 import { formatTimestamp } from '../utils/time'
@@ -17,6 +17,7 @@ const NotificationDropdown = ({ unreadCount = 0 }) => {
   const [activeType, setActiveType] = useState('all')
   const navigate = useNavigate()
   const containerRef = useRef(null)
+  const queryClient = useQueryClient()
 
   const { data: notificationsData = [], isLoading } = useQuery({
     queryKey: ['notifications'],
@@ -25,6 +26,16 @@ const NotificationDropdown = ({ unreadCount = 0 }) => {
       return res.data.notifications || []
     },
     enabled: open // only fetch when dropdown is open
+  })
+
+  const markAsReadMutation = useMutation({
+    mutationFn: async (msgId) => {
+      await api.put(`/messages/${msgId}/read`)
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries(['messages-unread'])
+      queryClient.invalidateQueries(['notifications'])
+    }
   })
 
   // Close on outside click
@@ -44,6 +55,11 @@ const NotificationDropdown = ({ unreadCount = 0 }) => {
   }
 
   const handleNavigate = (notification) => {
+    // Mark as read when clicked
+    if (notification.id) {
+      markAsReadMutation.mutate(notification.id)
+    }
+
     const type = (notification.type || 'message').toLowerCase()
 
     if (type === 'message') {
@@ -77,7 +93,7 @@ const NotificationDropdown = ({ unreadCount = 0 }) => {
       <button
         type="button"
         onClick={handleToggle}
-        className="relative flex items-center p-2 text-gray-400 hover:text-primary-600 rounded-lg hover:bg-gray-950"
+        className="relative flex items-center p-2 text-cream-300 hover:text-primary-500 rounded-lg hover:bg-brown-700"
         title="Messages & Notifications"
       >
         <Mail className="w-5 h-5" />
@@ -89,9 +105,9 @@ const NotificationDropdown = ({ unreadCount = 0 }) => {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 bg-gray-900 border border-gray-200 rounded-lg shadow-lg z-50">
-          <div className="px-4 py-3 border-b border-gray-100">
-            <p className="text-sm font-semibold text-white">Notifications</p>
+        <div className="absolute right-0 mt-2 w-80 bg-brown-800 border border-brown-600 rounded-lg shadow-lg z-50">
+          <div className="px-4 py-3 border-b border-brown-600">
+            <p className="text-sm font-semibold text-cream-100">Notifications</p>
             <div className="mt-2 flex gap-2">
               {['all', 'message', 'task', 'project'].map((type) => (
                 <button
@@ -100,8 +116,8 @@ const NotificationDropdown = ({ unreadCount = 0 }) => {
                   onClick={() => setActiveType(type)}
                   className={`px-2 py-1 rounded-full text-xs font-medium ${
                     activeType === type
-                      ? 'bg-purple-900/30 text-primary-300'
-                      : 'bg-gray-800 text-gray-400 hover:bg-gray-200'
+                      ? 'bg-primary-600 text-white'
+                      : 'bg-brown-700 text-cream-300 hover:bg-brown-600'
                   }`}
                 >
                   {TYPE_CONFIG[type].label}
@@ -112,9 +128,9 @@ const NotificationDropdown = ({ unreadCount = 0 }) => {
 
           <div className="max-h-80 overflow-y-auto">
             {isLoading ? (
-              <div className="px-4 py-3 text-sm text-gray-400">Loading...</div>
+              <div className="px-4 py-3 text-sm text-cream-400">Loading...</div>
             ) : filteredNotifications.length === 0 ? (
-              <div className="px-4 py-6 text-sm text-gray-400 text-center">
+              <div className="px-4 py-6 text-sm text-cream-400 text-center">
                 No notifications yet.
               </div>
             ) : (
@@ -128,22 +144,22 @@ const NotificationDropdown = ({ unreadCount = 0 }) => {
                     key={n.id}
                     type="button"
                     onClick={() => handleNavigate(n)}
-                    className="w-full px-4 py-3 text-left hover:bg-gray-950 border-b border-gray-100 last:border-b-0"
+                    className="w-full px-4 py-3 text-left hover:bg-brown-700 border-b border-brown-600 last:border-b-0"
                   >
                     <div className="flex items-start gap-2">
                       <span className="mt-0.5">
-                        <TypeIcon className="w-4 h-4 text-primary-600" />
+                        <TypeIcon className="w-4 h-4 text-primary-500" />
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                          <span className="text-xs font-semibold uppercase tracking-wide text-cream-400">
                             {typeConfig.label}
                           </span>
-                          <span className="text-[11px] text-gray-400">
+                          <span className="text-[11px] text-cream-500">
                             {formatTimestamp(n.created_at)}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-sm text-gray-200 truncate">
+                        <p className="mt-0.5 text-sm text-cream-100 truncate">
                           {n.content}
                         </p>
                       </div>
@@ -154,14 +170,14 @@ const NotificationDropdown = ({ unreadCount = 0 }) => {
             )}
           </div>
 
-          <div className="px-4 py-2 border-t border-gray-100">
+          <div className="px-4 py-2 border-t border-brown-600">
             <button
               type="button"
               onClick={() => {
                 setOpen(false)
                 navigate('/messages')
               }}
-              className="w-full text-xs text-primary-600 hover:text-primary-300 font-medium text-center"
+              className="w-full text-xs text-primary-500 hover:text-primary-400 font-medium text-center"
             >
               View all messages
             </button>

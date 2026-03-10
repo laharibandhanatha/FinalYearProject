@@ -39,26 +39,26 @@ const Register = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-950 bg-gradient-to-br from-gray-950 to-purple-950 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-gray-900 border border-gray-800 p-8 rounded-xl shadow-2xl shadow-purple-900/20">
+    <div className="min-h-screen flex items-center justify-center bg-cream-100 bg-gradient-to-br from-cream-100 to-cream-200 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full space-y-8 bg-brown-800 border border-brown-600 p-8 rounded-xl shadow-2xl">
         <div>
           <div className="flex justify-center">
-            <div className="bg-primary-600 p-3 rounded-full shadow-lg shadow-purple-500/30">
+            <div className="bg-primary-500 p-3 rounded-full shadow-lg">
               <UserPlus className="w-8 h-8 text-white" />
             </div>
           </div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-white">
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-cream-50">
             Create your account
           </h2>
-          <p className="mt-2 text-center text-sm text-gray-400">
-            Join SynapseLink to find your perfect team
+          <p className="mt-2 text-center text-sm text-cream-200">
+            Join SKILLCREW to find your perfect team
           </p>
         </div>
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label htmlFor="first_name" className="block text-sm font-medium text-gray-300">
+                <label htmlFor="first_name" className="block text-sm font-medium text-cream-100">
                   First Name
                 </label>
                 <input
@@ -66,13 +66,13 @@ const Register = () => {
                   name="first_name"
                   type="text"
                   required
-                  className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-700 placeholder-gray-500 text-white bg-gray-950 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                  className="mt-1 appearance-none relative block w-full px-3 py-2 border border-brown-500 placeholder-brown-300 text-cream-50 bg-brown-700 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
                   value={formData.first_name}
                   onChange={handleChange}
                 />
               </div>
               <div>
-                <label htmlFor="last_name" className="block text-sm font-medium text-gray-300">
+                <label htmlFor="last_name" className="block text-sm font-medium text-cream-100">
                   Last Name
                 </label>
                 <input
@@ -80,14 +80,14 @@ const Register = () => {
                   name="last_name"
                   type="text"
                   required
-                  className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-700 placeholder-gray-500 text-white bg-gray-950 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                  className="mt-1 appearance-none relative block w-full px-3 py-2 border border-brown-500 placeholder-brown-300 text-cream-50 bg-brown-700 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
                   value={formData.last_name}
                   onChange={handleChange}
                 />
               </div>
             </div>
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-300">
+              <label htmlFor="email" className="block text-sm font-medium text-cream-100">
                 Email
               </label>
               <input
@@ -95,13 +95,13 @@ const Register = () => {
                 name="email"
                 type="email"
                 required
-                className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-700 placeholder-gray-500 text-white bg-gray-950 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                className="mt-1 appearance-none relative block w-full px-3 py-2 border border-brown-500 placeholder-brown-300 text-cream-50 bg-brown-700 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
                 value={formData.email}
                 onChange={handleChange}
               />
             </div>
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-300">
+              <label htmlFor="password" className="block text-sm font-medium text-cream-100">
                 Password
               </label>
               <input
@@ -109,19 +109,19 @@ const Register = () => {
                 name="password"
                 type="password"
                 required
-                className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-700 placeholder-gray-500 text-white bg-gray-950 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                className="mt-1 appearance-none relative block w-full px-3 py-2 border border-brown-500 placeholder-brown-300 text-cream-50 bg-brown-700 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
                 value={formData.password}
                 onChange={handleChange}
               />
             </div>
             <div>
-              <label htmlFor="role" className="block text-sm font-medium text-gray-300">
+              <label htmlFor="role" className="block text-sm font-medium text-cream-100">
                 Role
               </label>
               <select
                 id="role"
                 name="role"
-                className="mt-1 block w-full px-3 py-2 border border-gray-700 bg-gray-950 text-white rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                className="mt-1 block w-full px-3 py-2 border border-brown-500 bg-brown-700 text-cream-50 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
                 value={formData.role}
                 onChange={handleChange}
               >
@@ -136,7 +136,7 @@ const Register = () => {
             <button
               type="submit"
               disabled={loading}
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-primary-600 hover:bg-primary-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 focus:ring-offset-gray-900 shadow-md shadow-primary-900/50 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-primary-500 hover:bg-primary-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 focus:ring-offset-brown-800 shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? 'Creating account...' : 'Create account'}
             </button>

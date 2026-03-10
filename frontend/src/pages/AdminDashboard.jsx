@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { api } from '../services/api'
 import Layout from '../components/Layout'
 import toast from 'react-hot-toast'
-import { Settings, Users, Briefcase, Activity, BarChart3, RotateCcw, Trash2 } from 'lucide-react'
+import { Settings, Users, Briefcase, Activity, BarChart3, RotateCcw, Trash2, Ban, CheckCircle } from 'lucide-react'
 
 const AdminDashboard = () => {
   const queryClient = useQueryClient()
@@ -56,6 +56,43 @@ const AdminDashboard = () => {
       window.location.reload()
     },
     onError: (e) => toast.error(e.response?.data?.error || 'Reset failed')
+  })
+
+  const blockUserMutation = useMutation({
+    mutationFn: (userId) => api.post(`/admin/users/${userId}/block`, { reason: 'Blocked by admin' }),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['admin-users'])
+      toast.success('User blocked successfully')
+    },
+    onError: (e) => toast.error(e.response?.data?.error || 'Failed to block user')
+  })
+
+  const unblockUserMutation = useMutation({
+    mutationFn: (userId) => api.post(`/admin/users/${userId}/unblock`),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['admin-users'])
+      toast.success('User unblocked successfully')
+    },
+    onError: (e) => toast.error(e.response?.data?.error || 'Failed to unblock user')
+  })
+
+  const changeRoleMutation = useMutation({
+    mutationFn: ({ userId, role }) => api.put(`/admin/users/${userId}/role`, { role }),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['admin-users'])
+      toast.success('User role updated successfully')
+    },
+    onError: (e) => toast.error(e.response?.data?.error || 'Failed to update role')
+  })
+
+  const deleteUserMutation = useMutation({
+    mutationFn: (userId) => api.delete(`/admin/users/${userId}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['admin-users'])
+      queryClient.invalidateQueries(['admin-stats'])
+      toast.success('User deleted successfully')
+    },
+    onError: (e) => toast.error(e.response?.data?.error || 'Failed to delete user')
   })
 
   if (isLoading) {
@@ -278,7 +315,13 @@ const AdminDashboard = () => {
                     Status
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                    Blocked
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                     Created
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                    Actions
                   </th>
                 </tr>
               </thead>
@@ -307,8 +350,68 @@ const AdminDashboard = () => {
                           {user.is_active ? 'Active' : 'Inactive'}
                         </span>
                       </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.is_blocked
+                            ? 'bg-red-100 text-red-800'
+                            : 'bg-green-100 text-green-800'
+                          }`}>
+                          {user.is_blocked ? 'Blocked' : 'Normal'}
+                        </span>
+                      </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-400">
                         {new Date(user.created_at).toLocaleDateString()}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-400">
+                        <div className="flex items-center space-x-2">
+                          {/* Role selector */}
+                          <select
+                            value={user.role}
+                            onChange={(e) => {
+                              if (e.target.value !== user.role) {
+                                changeRoleMutation.mutate({ userId: user.id, role: e.target.value })
+                              }
+                            }}
+                            className="bg-gray-800 text-gray-300 text-xs px-2 py-1 rounded border border-gray-600"
+                          >
+                            <option value="student">Student</option>
+                            <option value="mentor">Mentor</option>
+                            <option value="admin">Admin</option>
+                          </select>
+                          
+                          {/* Block/Unblock */}
+                          {user.is_blocked ? (
+                            <button
+                              onClick={() => unblockUserMutation.mutate(user.id)}
+                              className="text-green-400 hover:text-green-300 flex items-center"
+                              title="Unblock user"
+                            >
+                              <CheckCircle className="w-4 h-4 mr-1" />
+                              Unblock
+                            </button>
+                          ) : (
+                            <button
+                              onClick={() => blockUserMutation.mutate(user.id)}
+                              className="text-red-400 hover:text-red-300 flex items-center"
+                              title="Block user"
+                            >
+                              <Ban className="w-4 h-4 mr-1" />
+                              Block
+                            </button>
+                          )}
+                          
+                          {/* Delete user */}
+                          <button
+                            onClick={() => {
+                              if (window.confirm(`Are you sure you want to delete ${user.full_name}? This action cannot be undone.`)) {
+                                deleteUserMutation.mutate(user.id)
+                              }
+                            }}
+                            className="text-red-600 hover:text-red-400 flex items-center"
+                            title="Delete user"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))

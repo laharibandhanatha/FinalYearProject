@@ -1,5 +1,5 @@
 """
-SynapseLink Backend - Main Application Entry Point
+SKILLCREW Backend - Main Application Entry Point
 Flask API server for intelligent student collaboration and peer matching
 """
 
@@ -10,23 +10,26 @@ from config import Config
 from extensions import db
 from flask_socketio import SocketIO
 import os
+import logging
 
 socketio = SocketIO(cors_allowed_origins="*")
+logger = logging.getLogger('socketio')
 
 def create_app(config_class=Config):
     """Application factory pattern"""
     app = Flask(__name__)
     app.config.from_object(config_class)
     
-    # Initialize extensions
-    CORS(app, resources={r"/api/*": {
-        "origins": "*",
-        "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        "allow_headers": ["Content-Type", "Authorization"]
-    }})
+    # Initialize extensions - CORS for all origins
+    CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True)
     jwt = JWTManager(app)
     db.init_app(app)
-    socketio.init_app(app)
+    socketio.init_app(app, cors_allowed_origins="*")
+    
+    # Test CORS endpoint
+    @app.route('/api/test-cors')
+    def test_cors():
+        return {'message': 'CORS working!'}
     
     # Configure JWT error handlers
     from flask import jsonify
@@ -76,24 +79,56 @@ def create_app(config_class=Config):
     
     @app.route('/api/health')
     def health():
-        return {'status': 'healthy', 'message': 'SynapseLink API is running'}, 200
+        return {'status': 'healthy', 'message': 'SKILLCREW API is running'}, 200
     
     @socketio.on('proctor_stream')
     def handle_proctor_stream(data):
-        # Relay video frames/data to mentors in a particular room
         skill = data.get('skill')
-        # Here we just broadcast it to anyone listening for this skill's dashboard
-        socketio.emit('proctor_frame', data, room=skill)
+        student_id = data.get('studentId')
         
+        # Emit to specific skill room
+        if skill:
+            socketio.emit('proctor_frame', data, room=skill)
+        
+        # Also emit to 'all' room for mentors monitoring
+        socketio.emit('proctor_frame', data, room='all')
+        
+        if skill:
+            rooms = socketio.server.manager.rooms.get('', skill)
+            if rooms:
+                logger.info(f"Broadcasting to room {skill}, subscribers: {len(rooms)}")
+        
+        logger.info(f"Proctor stream from {data.get('studentName')}, skill: {skill}")
+
     @socketio.on('join_proctor_room')
     def on_join_proctor(data):
         from flask_socketio import join_room
         skill = data.get('skill')
         if skill:
             join_room(skill)
+            logger.info(f"Joined proctor room: {skill}")
+            
+    @socketio.on('terminate_student')
+    def handle_terminate_student(data):
+        skill = data.get('skill')
+        student_id = data.get('studentId')
+        student_name = data.get('studentName')
+        
+        # Send force_terminate to student
+        socketio.emit('force_terminate', data, room=skill)
+        
+        # Notify mentors about termination
+        socketio.emit('proctor_frame', {
+            'action': 'TERMINATED',
+            'skill': skill,
+            'studentId': student_id,
+            'studentName': student_name
+        }, room='all')
+        
+        logger.info(f"Instructor terminated exam for student {student_id} in {skill}")
             
     return app
 
 if __name__ == '__main__':
     app = create_app()
-    socketio.run(app, debug=True, host='0.0.0.0', port=5000, allow_unsafe_werkzeug=True)
+    socketio.run(app, debug=False, host='0.0.0.0', port=5000)

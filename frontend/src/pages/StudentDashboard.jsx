@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../contexts/AuthContext'
 import { api } from '../services/api'
@@ -10,6 +10,7 @@ import {
   User, Plus, Search, Sparkles, Users, Briefcase,
   TrendingUp, Info, CheckCircle, XCircle
 } from 'lucide-react'
+import Leaderboard from '../components/Leaderboard'
 
 const AVAILABILITY_OPTIONS = [
   { value: '', label: 'Select availability' },
@@ -267,14 +268,17 @@ const StudentDashboard = () => {
                 <div className="grid grid-cols-3 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-300 mb-1">Year</label>
-                    <input
-                      type="number"
-                      min="1"
-                      max="4"
+                    <select
                       value={profileData.year_of_study}
                       onChange={(e) => setProfileData({ ...profileData, year_of_study: e.target.value })}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
-                    />
+                    >
+                      <option value="">Select year</option>
+                      <option value="1">1st Year</option>
+                      <option value="2">2nd Year</option>
+                      <option value="3">3rd Year</option>
+                      <option value="4">4th Year</option>
+                    </select>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-300 mb-1">Department</label>
@@ -293,7 +297,7 @@ const StudentDashboard = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-1">GPA</label>
+                    <label className="block text-sm font-medium text-gray-300 mb-1">CGPA</label>
                     <input
                       type="number"
                       step="0.01"
@@ -302,6 +306,7 @@ const StudentDashboard = () => {
                       value={profileData.gpa}
                       onChange={(e) => setProfileData({ ...profileData, gpa: e.target.value })}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500"
+                      placeholder="0.00 - 10.00"
                     />
                   </div>
                 </div>
@@ -331,6 +336,9 @@ const StudentDashboard = () => {
 
         {/* Exam Results */}
         {profile && <StudentExamResults />}
+
+        {/* Leaderboard */}
+        {profile && <Leaderboard userRole="student" />}
 
         {/* Recommendations */}
         <div className="bg-gray-900 rounded-lg shadow-sm p-6">
@@ -565,42 +573,102 @@ const TeamCard = ({ team }) => {
 }
 
 const StudentExamResults = () => {
-  const { data: results, isLoading } = useQuery({
+  const { data: results, isLoading, refetch } = useQuery({
     queryKey: ['exam-results'],
     queryFn: async () => {
       const res = await api.get('/exam/results')
       return res.data || []
-    }
+    },
+    staleTime: 0,
+    cacheTime: 0
   })
+
+  const getStatusColor = (status) => {
+    switch (status) {
+      case 'COMPLETED':
+      case 'Graded':
+        return 'text-green-400';
+      case 'IN_PROGRESS':
+        return 'text-yellow-400';
+      case 'TERMINATED':
+        return 'text-red-400';
+      default:
+        return 'text-gray-200';
+    }
+  };
+
+  const getStatusLabel = (status) => {
+    switch (status) {
+      case 'COMPLETED':
+        return 'Completed';
+      case 'Graded':
+        return 'Graded';
+      case 'IN_PROGRESS':
+        return 'In Progress';
+      case 'TERMINATED':
+        return 'Terminated';
+      case 'NOT_STARTED':
+        return 'Not Started';
+      default:
+        return status;
+    }
+  };
+
+  const latestResultsBySkill = React.useMemo(() => {
+    if (!results || results.length === 0) return [];
+    
+    const bySkill = {};
+    results.forEach(r => {
+      if (!bySkill[r.skill] || new Date(r.timestamp) > new Date(bySkill[r.skill].timestamp)) {
+        bySkill[r.skill] = r;
+      }
+    });
+    
+    return Object.values(bySkill).sort((a, b) => 
+      new Date(b.timestamp) - new Date(a.timestamp)
+    );
+  }, [results]);
 
   if (isLoading) return <div className="text-gray-400 text-center py-4">Loading exam results...</div>
 
-  if (!results || results.length === 0) return null;
+  if (!latestResultsBySkill || latestResultsBySkill.length === 0) return null;
 
   return (
     <div className="bg-gray-900 rounded-lg shadow-sm p-6 border border-purple-900/30">
-      <h2 className="text-xl font-bold text-white mb-4 flex items-center">
-        <CheckCircle className="w-5 h-5 mr-2 text-purple-600" />
-        Exam Results
-      </h2>
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="text-xl font-bold text-white flex items-center">
+          <CheckCircle className="w-5 h-5 mr-2 text-purple-600" />
+          Exam Results
+        </h2>
+        <button 
+          onClick={() => refetch()} 
+          className="text-xs text-purple-400 hover:text-purple-300"
+        >
+          Refresh
+        </button>
+      </div>
       <div className="space-y-4">
-        {results.map((r, i) => (
-          <div key={i} className="bg-gray-950 border border-gray-800 p-4 rounded-lg flex flex-col items-start gap-4">
+        {latestResultsBySkill.map((r) => (
+          <div key={r.attempt_id || r.id} className="bg-gray-950 border border-gray-800 p-4 rounded-lg flex flex-col items-start gap-4">
             <div className="flex w-full justify-between items-start md:items-center">
               <div>
                 <h3 className="font-bold text-purple-300">{r.skill} Assessment</h3>
-                <p className="text-xs text-gray-400 mt-1">Submitted on {new Date(r.created_at).toLocaleDateString()}</p>
+                <p className="text-xs text-gray-400 mt-1">
+                  {r.timestamp ? `Attempt on ${new Date(r.timestamp).toLocaleDateString()} at ${new Date(r.timestamp).toLocaleTimeString()}` : 'No timestamp'}
+                </p>
               </div>
               <div className="mt-3 md:mt-0 flex gap-4">
                 <div className="text-center">
                   <span className="block text-xs text-gray-400 uppercase tracking-widest">Score</span>
                   <span className={`font-bold ${r.score >= 60 ? 'text-green-500' : 'text-red-500'}`}>
-                    {r.overridden_score !== null ? r.overridden_score : r.score}%
+                    {r.overridden_score !== null && r.overridden_score !== undefined ? r.overridden_score : r.score}%
                   </span>
                 </div>
                 <div className="text-center">
                   <span className="block text-xs text-gray-400 uppercase tracking-widest">Status</span>
-                  <span className="font-bold text-gray-200">{r.status}</span>
+                  <span className={`font-bold ${getStatusColor(r.status)}`}>
+                    {getStatusLabel(r.status)}
+                  </span>
                 </div>
               </div>
             </div>

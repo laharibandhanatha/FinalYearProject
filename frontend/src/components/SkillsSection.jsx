@@ -1,8 +1,14 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../services/api'
-import { CheckCircle, AlertCircle, ClipboardList } from 'lucide-react'
+import { CheckCircle, AlertCircle, ClipboardList, Play, BookOpen, FileText } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+
+const AVAILABLE_SKILLS = [
+  'Python', 'Java', 'JavaScript', 'C++', 'C', 'Data Structures', 
+  'Algorithms', 'SQL', 'React', 'Node.js', 'Machine Learning',
+  'Artificial Intelligence', 'Web Development', 'Mobile Development'
+]
 
 const SkillsSection = () => {
   const queryClient = useQueryClient()
@@ -16,28 +22,72 @@ const SkillsSection = () => {
     }
   })
 
+  const { data: assignedExams } = useQuery({
+    queryKey: ['assigned-exams'],
+    queryFn: async () => {
+      try {
+        const res = await api.get('/exam/my-assigned')
+        return res.data || []
+      } catch {
+        return []
+      }
+    }
+  })
+
   const skills = skillsData || []
+  const assigned = assignedExams || []
+  
   const passedCount = skills.filter(s => s.status === 'passed' || s.status === 'verified').length
   const failedCount = skills.filter(s => s.status === 'failed').length
   const unverifiedCount = skills.filter(s => s.status === 'unverified').length
 
+  const mySkillNames = skills.map(s => s.skill_name.toLowerCase())
+  const availableForExam = AVAILABLE_SKILLS.filter(s => !mySkillNames.includes(s.toLowerCase()))
+
   return (
-    <div className="bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-100">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h2 className="text-xl font-bold text-white flex items-center">
-            <ClipboardList className="w-5 h-5 mr-2 text-primary-600" />
-            Skill Verification
+    <div className="space-y-6">
+      {/* Assigned Exams Section */}
+      {assigned.length > 0 && (
+        <div className="bg-gray-900 rounded-xl shadow-sm p-6 border border-yellow-500/30">
+          <h2 className="text-xl font-bold text-white flex items-center mb-4">
+            <FileText className="w-5 h-5 mr-2 text-yellow-500" />
+            Assigned Exams
           </h2>
-          <p className="text-sm text-gray-400 mt-1">
-            Pass practical assessments to unlock project recommendations.
+          <p className="text-sm text-gray-400 mb-4">
+            Your mentor has assigned these exams to you:
           </p>
+          <div className="flex flex-wrap gap-3">
+            {assigned.map((exam) => (
+              <button
+                key={exam.id}
+                onClick={() => navigate(`/exam?skill=${encodeURIComponent(exam.skill_name)}`)}
+                className="px-4 py-2 bg-yellow-600 text-white font-bold rounded-lg hover:bg-yellow-500 transition flex items-center"
+              >
+                <Play className="w-4 h-4 mr-2" />
+                Take {exam.skill_name}
+              </button>
+            ))}
+          </div>
         </div>
+      )}
+
+      <div className="bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-100">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h2 className="text-xl font-bold text-white flex items-center">
+              <ClipboardList className="w-5 h-5 mr-2 text-primary-600" />
+              Skill Verification
+            </h2>
+            <p className="text-sm text-gray-400 mt-1">
+              Pass practical assessments to unlock project recommendations.
+            </p>
+          </div>
       </div>
 
       {skills.length === 0 ? (
         <div className="text-center py-8 bg-gray-950 rounded-xl border border-dashed">
           <p className="text-gray-400 text-sm">Add skills in your profile to start verification.</p>
+          <p className="text-gray-500 text-xs mt-2">Use the skills section above to add your skills.</p>
         </div>
       ) : (
         <>
@@ -98,6 +148,7 @@ const SkillsSection = () => {
           </div>
         </>
       )}
+    </div>
     </div>
   )
 }
