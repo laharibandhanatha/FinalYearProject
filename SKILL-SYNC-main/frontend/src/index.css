@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-200;
+    border-color: #e8d9b8;
+  }
+
+  body {
+    @apply text-gray-900 antialiased;
+    background-color: #fdfbf7;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  /* Modern Button Styles */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply text-white shadow-sm hover:shadow-md;
+    background-color: #b56f37;
+  }
+
+  .btn-primary:hover {
+    background-color: #8f562d;
+  }
+
+  .btn-primary:focus {
+    --tw-ring-color: #d98b45;
+  }
+
+  .btn-secondary {
+    @apply rounded-lg border text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    background-color: #faf6ed;
+    border-color: #e8d9b8;
+    color: #6f563a;
+  }
+
+  .btn-secondary:hover {
+    background-color: #f3ebd6;
+    border-color: #d9c294;
+  }
+
+  .btn-secondary:focus {
+    --tw-ring-color: #d98b45;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    color: #6f563a;
+  }
+
+  .btn-ghost:hover {
+    background-color: #f3ebd6;
+  }
+
+  .btn-ghost:focus {
+    --tw-ring-color: #d98b45;
+  }
+
+  .btn-danger {
+    @apply text-white shadow-sm hover:shadow-md focus:ring-red-500;
+    background-color: #b91c1c;
+  }
+
+  .btn-danger:hover {
+    background-color: #991b1b;
+  }
+
+  /* Modern Card Styles */
+  .card {
+    @apply rounded-xl border p-6 transition-all duration-200 shadow-soft;
+    background-color: #fdfbf7;
+    border-color: #e8d9b8;
+  }
+
+  .card-hover {
+    @apply hover:shadow-medium;
+    border-color: #d9c294;
+  }
+
+  /* Modern Input Styles */
+  .input {
+    @apply w-full px-4 py-2.5 text-sm rounded-lg focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 placeholder:text-gray-400;
+    background-color: #fdfbf7;
+    border-color: #e8d9b8;
+    color: #54422f;
+  }
+
+  .input:focus {
+    --tw-ring-color: #d98b45;
+  }
+
+  .input::placeholder {
+    color: #a88a58;
+  }
+
+  .input-error {
+    @apply border-red-300 focus:ring-red-500;
+  }
+
+  /* Modern Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply bg-primary-100 text-primary-700;
+    background-color: #faecd8;
+    color: #8f562d;
+  }
+
+  .badge-success {
+    @apply bg-accent-100 text-accent-700;
+    background-color: #faecd8;
+    color: #8f562d;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-700;
+    background-color: #fef3c7;
+    color: #92400e;
+  }
+
+  .badge-danger {
+    @apply bg-red-100 text-red-700;
+    background-color: #fee2e2;
+    color: #b91c1c;
+  }
+
+  /* Modern Navigation Link */
+  .nav-link {
+    @apply inline-flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200;
+    color: #6f563a;
+  }
+
+  .nav-link:hover {
+    background-color: #f3ebd6;
+    color: #8f562d;
+  }
+
+  .nav-link-active {
+    background-color: #faecd8;
+    color: #8f562d;
+  }
+}
+
+@layer utilities {
+  /* Custom Scrollbar */
+  .scrollbar-modern::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  .scrollbar-modern::-webkit-scrollbar-track {
+    background-color: #faf6ed;
+    @apply rounded-full;
+  }
+
+  .scrollbar-modern::-webkit-scrollbar-thumb {
+    background-color: #d9c294;
+    @apply rounded-full;
+  }
+
+  .scrollbar-modern::-webkit-scrollbar-thumb:hover {
+    background-color: #c4a672;
+  }
+
+  /* Smooth Transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Glass Effect */
+  .glass {
+    @apply border;
+    background-color: rgba(253, 251, 247, 0.8);
+    backdrop-filter: blur(12px);
+    border-color: rgba(232, 217, 184, 0.3);
+  }
+
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background: linear-gradient(to right, #b56f37, #d98b45);
+  }
+
+  /* Shadow Utilities */
+  .shadow-soft {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  .shadow-medium {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.06);
+  }
+
+  .shadow-large {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Custom scrollbar for all elements */
+::-webkit-scrollbar {
+  @apply w-2 h-2;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #faf6ed;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #d9c294;
+  @apply rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #c4a672;
+}
+
+/* Selection */
+  ::selection {
+    @apply bg-primary-100 text-primary-900;
+    background-color: #faecd8;
+    color: #563420;
+  }
+
+/* Mobile-specific tweaks */
+@media (max-width: 640px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  #root {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Slightly tighter cards on small screens */
+  .card {
+    @apply p-4 rounded-lg;
+  }
+
+  /* Prevent headings from feeling too large on very small screens */
+  h1.text-3xl {
+    font-size: 1.75rem;
+    line-height: 2.1rem;
+  }
+
+  /* Make long content inside tables wrap instead of overflowing */
+  table {
+    width: 100%;
+  }
+
+  th,
+  td {
+    word-break: break-word;
+    white-space: normal;
+  }
+
+  /* Ensure images and media don't overflow horizontally */
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+}
